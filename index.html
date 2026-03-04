@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economics for Engineers – Module 2 Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e17;
+    --paper: #fffcf5;
+    --gold: #e8a320;
+    --gold-light: #f5cc6e;
+    --teal: #0d7377;
+    --teal-light: #14a085;
+    --red: #c0392b;
+    --blue: #1a4a8a;
+    --purple: #6c3483;
+    --green: #1e8449;
+    --card-bg: #ffffff;
+    --border: #e8e0d0;
+    --muted: #7a7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(232,163,32,.04) 40px, rgba(232,163,32,.04) 80px);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: #bbb;
+    font-size: 14px;
+    max-width: 500px;
+    margin: 0 auto 30px;
+  }
+
+  /* ── NAV PILLS ── */
+  .nav-bar {
+    background: var(--ink);
+    padding: 0 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-bar a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #bbb;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-bar a:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 50px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    background: var(--ink);
+    padding: 4px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 18px; }
+
+  /* ── ACCENT STRIPS ── */
+  .card.accent-gold { border-left: 4px solid var(--gold); }
+  .card.accent-teal { border-left: 4px solid var(--teal); }
+  .card.accent-red { border-left: 4px solid var(--red); }
+  .card.accent-blue { border-left: 4px solid var(--blue); }
+  .card.accent-purple { border-left: 4px solid var(--purple); }
+  .card.accent-green { border-left: 4px solid var(--green); }
+
+  /* ── TWO COLUMNS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media(max-width:600px){ .two-col { grid-template-columns: 1fr; } }
+
+  /* ── FORMULA BOX ── */
+  .formula {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 10px 0;
+    text-align: center;
+    letter-spacing: .5px;
+  }
+
+  /* ── MEMORY TRICK ── */
+  .memory {
+    background: linear-gradient(135deg, #fffbea, #fff8d6);
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .memory strong { color: var(--gold); }
+
+  /* ── PILLS / TAGS ── */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 3px 9px;
+    border-radius: 12px;
+    margin: 2px;
+    font-weight: 600;
+  }
+  .tag-gold { background: #fef3cc; color: #7a5c00; }
+  .tag-teal { background: #d0f0ed; color: #0d5c5f; }
+  .tag-red { background: #fde8e8; color: #8b2020; }
+  .tag-blue { background: #dce8f8; color: #1a3a6a; }
+  .tag-purple { background: #ead6f5; color: #4a1e6a; }
+  .tag-green { background: #d4f0e0; color: #0e5c30; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .compare-table th {
+    background: var(--ink);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .compare-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare-table tr:nth-child(even) td { background: #fafaf7; }
+  .compare-table tr:hover td { background: #f5f0e8; }
+
+  /* ── CURVE VISUAL ── */
+  .curve-visual {
+    background: #f8f6f0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin: 10px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── RULE BOX ── */
+  .rule-box {
+    background: var(--ink);
+    color: white;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0;
+  }
+  .rule-box h4 { color: var(--gold-light); font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-bottom: 8px; letter-spacing: 1px; }
+  .rule-row { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; font-size: 13px; }
+  .rule-arrow { color: var(--gold-light); font-size: 16px; flex-shrink: 0; }
+
+  /* ── QUICK RECAP ── */
+  .recap {
+    background: linear-gradient(135deg, #0f0e17, #1a1830);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .recap h3 { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 16px; margin-bottom: 12px; }
+  .recap ul { padding-left: 18px; font-size: 13px; line-height: 2; }
+  .recap ul li::marker { color: var(--gold); }
+
+  /* ── ACCORDION ── */
+  details { margin-bottom: 10px; }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background .2s;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '▶'; font-size: 10px; color: var(--gold); transition: transform .2s; flex-shrink: 0; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details[open] summary { background: #f8f6f0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .accordion-body {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 16px 18px;
+    background: #fdfdfc;
+    font-size: 14px;
+  }
+
+  /* ── MARKET GRID ── */
+  .market-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media(max-width:600px){ .market-grid { grid-template-columns: 1fr; } }
+  .market-card {
+    border-radius: 10px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .market-card::before {
+    content: attr(data-num);
+    position: absolute;
+    right: 12px; top: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    opacity: .07;
+    color: #000;
+  }
+  .market-card h4 { font-family: 'Playfair Display', serif; font-size: 16px; margin-bottom: 8px; }
+  .market-card.m1 { background: #e8f4fd; border-left: 4px solid #1a6fab; }
+  .market-card.m2 { background: #fde8e8; border-left: 4px solid var(--red); }
+  .market-card.m3 { background: #e8fdf0; border-left: 4px solid var(--green); }
+  .market-card.m4 { background: #f0e8fd; border-left: 4px solid var(--purple); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  ul.bullets { padding-left: 20px; margin: 8px 0; }
+  ul.bullets li { margin-bottom: 4px; }
+  p { margin-bottom: 8px; }
+  strong { font-weight: 600; }
+  em { color: var(--muted); font-style: normal; font-size: 13px; }
+
+  .highlight { background: #fff3c4; padding: 1px 4px; border-radius: 3px; }
+
+  /* animate on scroll feel */
+  .card, .market-card, details { animation: fadeUp .3s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">24SJICHUT346 · Module 2</div>
+  <h1>Economics <span>for Engineers</span></h1>
+  <p>Complete study guide · All topics covered · Exam-ready</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <a href="#costs">Cost Concepts</a>
+  <a href="#shortrun">Short-Run Costs</a>
+  <a href="#revenue">Revenue</a>
+  <a href="#firms">Firms</a>
+  <a href="#markets">Markets</a>
+  <a href="#perfect">Perfect Competition</a>
+  <a href="#monopoly">Monopoly</a>
+  <a href="#mono-comp">Monopolistic</a>
+  <a href="#oligopoly">Oligopoly</a>
+  <a href="#comparison">Big Table</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════ SECTION 1: COST CONCEPTS ═══ -->
+<div id="costs">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Cost Concepts</h2>
+  </div>
+
+  <div class="card accent-gold">
+    <div class="card-title"><span class="icon">💡</span>What is Cost?</div>
+    <p>The <strong>monetary value of all resources</strong> (purchased + owned) used in producing a good/service, including the <strong>opportunity cost</strong> of those resources.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-blue">
+      <div class="card-title"><span class="icon">🏭</span>Private Cost</div>
+      <p>Costs borne <strong>directly by the firm</strong> — wages, rent, raw materials, interest, power.</p>
+      <em>Example: A cement factory paying wages & buying limestone.</em>
+      <div class="memory"><strong>Memory:</strong> Private = Paid by the producer personally.</div>
+    </div>
+    <div class="card accent-green">
+      <div class="card-title"><span class="icon">🌍</span>Social Cost</div>
+      <p>Total cost to <strong>society</strong> = Private Cost + External Cost</p>
+      <div class="formula">Social Cost = Private Cost + External Cost</div>
+      <em>External costs: pollution, health hazards — costs borne by society, not the firm.</em>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-teal">
+      <div class="card-title"><span class="icon">💰</span>Explicit Cost</div>
+      <p><strong>Actual cash payments</strong> made to others. Recorded in accounting books.</p>
+      <ul class="bullets">
+        <li>Wages, Rent, Raw materials, Loan interest</li>
+      </ul>
+      <div class="memory"><strong>Memory:</strong> Explicit = "Exit" of cash from wallet.</div>
+    </div>
+    <div class="card accent-purple">
+      <div class="card-title"><span class="icon">👻</span>Implicit Cost</div>
+      <p><strong>Opportunity cost</strong> of owner's own resources. No cash payment. Used for <strong>economic profit</strong>.</p>
+      <ul class="bullets">
+        <li>Foregone salary, rent on own building, interest on own capital</li>
+      </ul>
+      <div class="memory"><strong>Memory:</strong> Implicit = "Invisible" — no cash leaves.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-red">
+      <div class="card-title"><span class="icon">🕳️</span>Sunk Cost</div>
+      <p>A cost <strong>already incurred and unrecoverable</strong> regardless of future decisions.</p>
+      <em>Example: ₹10 lakhs spent on market research for a project later abandoned — cannot be recovered.</em>
+      <div class="memory"><strong>Key Rule:</strong> Sunk costs should <strong>NOT</strong> affect future decisions — they're gone either way!</div>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-title"><span class="icon">🔄</span>Opportunity Cost</div>
+      <p>Value of the <strong>next best alternative foregone</strong> when a resource is used for one purpose instead of another.</p>
+      <em>Example: Using land for farming instead of renting it out.</em>
+      <div class="memory"><strong>Memory:</strong> "What you gave up" — the cost of choice.</div>
+    </div>
+  </div>
+
+  <!-- Explicit vs Implicit quick table -->
+  <div class="card">
+    <div class="card-title">⚡ Explicit vs Implicit — Quick Contrast</div>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Explicit</th><th>Implicit</th></tr>
+      <tr><td>Nature</td><td>Direct cash payments</td><td>Opportunity cost (foregone income)</td></tr>
+      <tr><td>Payment</td><td>Actual money paid out</td><td>No cash payment</td></tr>
+      <tr><td>Recording</td><td>In accounting books ✅</td><td>Not recorded ❌</td></tr>
+      <tr><td>Used for</td><td>Accounting profit</td><td>Economic profit</td></tr>
+      <tr><td>Also called</td><td>Out-of-pocket costs</td><td>Imputed / implied costs</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 2: SHORT-RUN COSTS ═══ -->
+<div id="shortrun">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Short-Run Cost Curves</h2>
+  </div>
+
+  <div class="card accent-gold">
+    <div class="card-title"><span class="icon">⏱️</span>What is the Short Run?</div>
+    <p>A period where <strong>at least one factor is fixed</strong> (capital — plant, machinery) and others are variable (labour, raw materials).</p>
+  </div>
+
+  <!-- FC -->
+  <details>
+    <summary>1️⃣ Fixed Cost (FC) — The Flat Line</summary>
+    <div class="accordion-body">
+      <p><strong>Does NOT change with output.</strong> Incurred even when output = 0.</p>
+      <p><em>Examples: Factory rent, Insurance, Salary of permanent staff, Cost of machinery</em></p>
+      <div class="curve-visual">📈 TFC curve = Horizontal straight line (flat at same level for all output)</div>
+      <div class="memory"><strong>Memory:</strong> FC = "Fixed Forever" in the short run.</div>
+    </div>
+  </details>
+
+  <!-- VC -->
+  <details>
+    <summary>2️⃣ Variable Cost (VC) — The S-Curve</summary>
+    <div class="accordion-body">
+      <p><strong>Changes directly with output.</strong> Zero when output = 0.</p>
+      <p><em>Examples: Raw materials, Daily labour wages, Fuel</em></p>
+      <div class="curve-visual">📈 VC curve = S-shaped → rises slowly first (increasing returns), then steeply (diminishing returns)</div>
+      <div class="memory"><strong>Memory:</strong> VC = Variable = "Varies" with production.</div>
+    </div>
+  </details>
+
+  <!-- TC -->
+  <details>
+    <summary>3️⃣ Total Cost (TC) = FC + VC</summary>
+    <div class="accordion-body">
+      <div class="formula">TC = FC + VC</div>
+      <div class="curve-visual">📈 TC curve starts above zero (= FC when Q=0) and follows the shape of VC, running parallel above it.</div>
+    </div>
+  </details>
+
+  <!-- AFC -->
+  <details>
+    <summary>4️⃣ Average Fixed Cost (AFC) — Always Falling</summary>
+    <div class="accordion-body">
+      <div class="formula">AFC = FC ÷ Q</div>
+      <p>As output increases, the fixed cost is <strong>spread over more units</strong> → AFC <strong>falls continuously</strong> but never reaches zero.</p>
+      <div class="curve-visual">📉 AFC = Rectangular hyperbola (continuously declining, never touches X-axis)</div>
+      <div class="memory"><strong>Memory:</strong> "Spreading the overhead" — more output = smaller share per unit.</div>
+    </div>
+  </details>
+
+  <!-- AVC -->
+  <details>
+    <summary>5️⃣ Average Variable Cost (AVC) — U-Shaped</summary>
+    <div class="accordion-body">
+      <div class="formula">AVC = VC ÷ Q</div>
+      <p>Falls initially (increasing returns), reaches minimum, then rises (diminishing marginal returns).</p>
+      <div class="curve-visual">📉📈 AVC = U-shaped curve</div>
+    </div>
+  </details>
+
+  <!-- AC -->
+  <details>
+    <summary>6️⃣ Average Cost (AC) — U-Shaped, above AVC</summary>
+    <div class="accordion-body">
+      <div class="formula">AC = TC ÷ Q = AFC + AVC</div>
+      <p>Also called <strong>Average Total Cost (ATC)</strong>. U-shaped. Always <strong>lies above AVC</strong> (because of AFC component). The gap between AC and AVC narrows as Q increases (AFC shrinks).</p>
+    </div>
+  </details>
+
+  <!-- MC -->
+  <details>
+    <summary>7️⃣ Marginal Cost (MC) — The Decision Maker</summary>
+    <div class="accordion-body">
+      <div class="formula">MC = ΔTC ÷ ΔQ   OR   MCₙ = TCₙ − TCₙ₋₁</div>
+      <p><strong>Additional cost of producing one more unit.</strong> Since FC doesn't change, MC depends only on variable cost.</p>
+      <div class="curve-visual">📉📈 MC = U-shaped. MC is minimum at Point A (where marginal product is maximum)</div>
+      <div class="memory"><strong>Key use:</strong> MC tells you if producing one more unit is economically worthwhile.</div>
+    </div>
+  </details>
+
+  <!-- MC-AC-AVC relationships -->
+  <div class="rule-box">
+    <h4>MC & AVC / AC Relationship Rules</h4>
+    <div class="rule-row"><span class="rule-arrow">→</span><span>When <strong>MC &lt; AVC</strong> → AVC is <strong>falling</strong></span></div>
+    <div class="rule-row"><span class="rule-arrow">→</span><span>When <strong>MC = AVC</strong> → AVC is at its <strong>minimum</strong></span></div>
+    <div class="rule-row"><span class="rule-arrow">→</span><span>When <strong>MC &gt; AVC</strong> → AVC is <strong>rising</strong></span></div>
+    <div style="height:8px"></div>
+    <div class="rule-row"><span class="rule-arrow">→</span><span>When <strong>MC &lt; AC</strong> → AC is <strong>falling</strong></span></div>
+    <div class="rule-row"><span class="rule-arrow">→</span><span>When <strong>MC = AC</strong> → AC is at its <strong>minimum</strong></span></div>
+    <div class="rule-row"><span class="rule-arrow">→</span><span>When <strong>MC &gt; AC</strong> → AC is <strong>rising</strong></span></div>
+    <div style="margin-top:10px; font-size:12px; color: var(--gold-light)">💡 Think: MC is like a "pull" — pulls the average down when it's below, pushes it up when it's above.</div>
+  </div>
+
+  <!-- Numericals Summary -->
+  <div class="card accent-teal">
+    <div class="card-title">🔢 Numericals Tip</div>
+    <p><strong>Given TC = 1000 + 10Q − 6Q² + Q³</strong></p>
+    <ul class="bullets">
+      <li><strong>TFC</strong> = constant term = <span class="highlight">1000</span> (same for all output levels)</li>
+      <li><strong>TVC</strong> = variable terms = <span class="highlight">10Q − 6Q² + Q³</span></li>
+      <li><strong>MC</strong> = dTC/dQ = <span class="highlight">10 − 12Q + 3Q²</span></li>
+      <li><strong>AVC</strong> = TVC/Q = <span class="highlight">10 − 6Q + Q²</span></li>
+      <li><strong>AC</strong> = TC/Q = <span class="highlight">1000/Q + 10 − 6Q + Q²</span></li>
+      <li><strong>MC minimum</strong>: set dMC/dQ = 0 → −12 + 6Q = 0 → <span class="highlight">Q = 2</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 3: REVENUE ═══ -->
+<div id="revenue">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Revenue Concepts</h2>
+  </div>
+
+  <div class="card accent-gold">
+    <p>Revenue = income from selling goods/services.</p>
+    <div class="formula">Revenue = Price × Quantity Sold</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-blue">
+      <div class="card-title">📦 Total Revenue (TR)</div>
+      <div class="formula">TR = P × Q</div>
+      <em>If P = ₹50, Q = 10 → TR = ₹500</em>
+    </div>
+    <div class="card accent-teal">
+      <div class="card-title">🧮 Average Revenue (AR)</div>
+      <div class="formula">AR = TR ÷ Q = Price (P)</div>
+      <p><strong>AR always equals the Price</strong> — always!</p>
+    </div>
+  </div>
+
+  <div class="card accent-purple">
+    <div class="card-title">📈 Marginal Revenue (MR)</div>
+    <p>Additional revenue from selling one more unit.</p>
+    <div class="formula">MR = ΔTR ÷ ΔQ   OR   MRₙ = TRₙ − TRₙ₋₁</div>
+    <em>TR(5 units) = ₹200, TR(6 units) = ₹230 → MR = ₹30</em>
+    <div class="memory"><strong>Key fact:</strong> Under perfect competition: MR = AR = P (horizontal). Under monopoly/monopolistic: MR &lt; AR (MR curve below demand curve).</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 4: FIRMS ═══ -->
+<div id="firms">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Firms — Objectives &amp; Types</h2>
+  </div>
+
+  <div class="card accent-gold">
+    <div class="card-title">🏢 What is a Firm?</div>
+    <p>An economic unit that <strong>combines factors of production</strong> (land, labour, capital, entrepreneurship) to convert inputs into output for sale.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Objectives of a Firm</div>
+    <table class="compare-table">
+      <tr><th>#</th><th>Objective</th><th>What it means</th></tr>
+      <tr><td>1</td><td>Profit Maximisation</td><td>Produce where TR − TC is highest (main objective)</td></tr>
+      <tr><td>2</td><td>Sales Maximisation</td><td>Maximize revenue/market share even if profits dip</td></tr>
+      <tr><td>3</td><td>Growth Maximisation</td><td>Expand size, output, market coverage</td></tr>
+      <tr><td>4</td><td>Cost Minimisation</td><td>Produce given output at lowest possible cost</td></tr>
+      <tr><td>5</td><td>Survival & Stability</td><td>Avoid risk, ensure long-term continuity</td></tr>
+      <tr><td>6</td><td>Social Responsibility</td><td>Environmental, employee, consumer welfare</td></tr>
+    </table>
+  </div>
+
+  <!-- Types of Firms -->
+  <div class="card">
+    <div class="card-title">🏗️ Types of Firms — Based on Ownership</div>
+    <table class="compare-table">
+      <tr><th>Type</th><th>Key Feature</th><th>Liability</th><th>Example</th></tr>
+      <tr>
+        <td><strong>Sole Proprietorship</strong></td>
+        <td>1 owner, bears all risks &amp; rewards</td>
+        <td>Unlimited</td>
+        <td>Small shops, local workshops</td>
+      </tr>
+      <tr>
+        <td><strong>Partnership</strong></td>
+        <td>2+ persons share profit/loss</td>
+        <td>Unlimited (each liable for others)</td>
+        <td>Law firms, accounting firms</td>
+      </tr>
+      <tr>
+        <td><strong>Pvt. Ltd. Company</strong></td>
+        <td>2–200 members, shares not public</td>
+        <td>Limited</td>
+        <td>Startups, family-owned IT firms</td>
+      </tr>
+      <tr>
+        <td><strong>Public Ltd. Company</strong></td>
+        <td>Min. 7 members, shares on stock exchange</td>
+        <td>Limited</td>
+        <td>Tata Steel Ltd., Reliance Industries</td>
+      </tr>
+      <tr>
+        <td><strong>Cooperative</strong></td>
+        <td>Mutual help, democratic (1 member 1 vote)</td>
+        <td>Limited</td>
+        <td>AMUL, Cooperative banks</td>
+      </tr>
+    </table>
+    <div class="memory" style="margin-top:12px"><strong>Memory trick for Pvt vs Public:</strong><br>
+    Pvt Ltd → Max <strong>200</strong> members, shares <strong>can't</strong> be sold publicly, uses "Pvt. Ltd."<br>
+    Public Ltd → <strong>No max</strong> members, shares <strong>freely</strong> transferable on stock exchange, uses "Ltd."<br>
+    Both governed by <strong>Companies Act, 2013</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 5: MARKETS ═══ -->
+<div id="markets">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Markets &amp; Market Structure</h2>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-teal">
+      <div class="card-title">🛒 Market</div>
+      <p>A system where buyers and sellers exchange goods/services. Not necessarily physical — can be online. Prices determined by <strong>demand &amp; supply interaction</strong>.</p>
+    </div>
+    <div class="card accent-blue">
+      <div class="card-title">🏛️ Market Structure</div>
+      <p>Describes the <strong>competitive environment</strong> a firm operates in — number of firms, product type, price control, barriers to entry/exit.</p>
+    </div>
+  </div>
+
+  <div class="market-grid">
+    <div class="market-card m1" data-num="1">
+      <h4>Perfect Competition</h4>
+      <span class="tag tag-blue">Many Sellers</span><span class="tag tag-blue">Homogeneous</span><span class="tag tag-blue">Price Taker</span>
+    </div>
+    <div class="market-card m2" data-num="2">
+      <h4>Monopoly</h4>
+      <span class="tag tag-red">Single Seller</span><span class="tag tag-red">No Substitutes</span><span class="tag tag-red">Price Maker</span>
+    </div>
+    <div class="market-card m3" data-num="3">
+      <h4>Monopolistic Competition</h4>
+      <span class="tag tag-green">Many Sellers</span><span class="tag tag-green">Differentiated</span><span class="tag tag-green">Some Power</span>
+    </div>
+    <div class="market-card m4" data-num="4">
+      <h4>Oligopoly</h4>
+      <span class="tag tag-purple">Few Sellers</span><span class="tag tag-purple">Interdependent</span><span class="tag tag-purple">Price Rigid</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 6: PERFECT COMPETITION ═══ -->
+<div id="perfect">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Perfect Competition</h2>
+  </div>
+
+  <div class="card accent-blue">
+    <p><strong>Many buyers &amp; sellers, homogeneous products, no single firm can influence price.</strong> Highest degree of competition.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Features (7 Key Points)</div>
+    <table class="compare-table">
+      <tr><th>#</th><th>Feature</th><th>Meaning</th></tr>
+      <tr><td>1</td><td>Large Number of Buyers &amp; Sellers</td><td>No individual can influence price</td></tr>
+      <tr><td>2</td><td>Homogeneous Product</td><td>Identical products — no brand preference</td></tr>
+      <tr><td>3</td><td>Price Taker</td><td>Firm accepts market price (cannot set it)</td></tr>
+      <tr><td>4</td><td>Free Entry &amp; Exit</td><td>No legal/financial barriers</td></tr>
+      <tr><td>5</td><td>Perfect Knowledge</td><td>Full info on prices, quality, availability</td></tr>
+      <tr><td>6</td><td>Perfect Mobility of Factors</td><td>Labour/capital move freely between industries</td></tr>
+      <tr><td>7</td><td>No Selling Costs</td><td>No advertising needed — products are identical</td></tr>
+    </table>
+    <div class="memory" style="margin-top:10px"><strong>Mnemonic:</strong> <strong>L-H-P-F-K-M-N</strong> → Large, Homogeneous, Price-taker, Free entry, Knowledge, Mobility, No ads</div>
+  </div>
+
+  <div class="card accent-teal">
+    <div class="card-title">⚖️ Market Equilibrium</div>
+    <p>Price is set by the <strong>intersection of market demand and supply curves</strong>. Each firm is a price-taker — it faces a <strong>perfectly elastic (horizontal) demand curve</strong>.</p>
+    <div class="formula">For the firm: d = P = AR = MR (horizontal line)</div>
+  </div>
+
+  <div class="card accent-blue">
+    <div class="card-title">🎯 Firm Equilibrium Conditions</div>
+    <div class="rule-box">
+      <h4>Two Conditions Must Hold Simultaneously</h4>
+      <div class="rule-row"><span class="rule-arrow">①</span><span><strong>MC = MR</strong></span></div>
+      <div class="rule-row"><span class="rule-arrow">②</span><span>MC curve cuts MR curve <strong>from below</strong> (MC must be rising)</span></div>
+    </div>
+    <div class="rule-box">
+      <h4>Logic of MC = MR</h4>
+      <div class="rule-row"><span class="rule-arrow">→</span><span>MR &gt; MC → Produce more (extra unit adds profit)</span></div>
+      <div class="rule-row"><span class="rule-arrow">→</span><span>MR &lt; MC → Produce less (extra unit reduces profit)</span></div>
+      <div class="rule-row"><span class="rule-arrow">→</span><span>MR = MC → <strong>Equilibrium</strong> (profit maximised)</span></div>
+    </div>
+    <div class="memory"><strong>Why must MC cut MR from below?</strong> Point A' also has MC=MR but MC is falling there — if you produce one more, MC drops below MR so you'd want to keep producing. Not true equilibrium!</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 7: MONOPOLY ═══ -->
+<div id="monopoly">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>Monopoly</h2>
+  </div>
+
+  <div class="card accent-red">
+    <p><strong>Single seller, no close substitutes.</strong> Monopolist has <strong>full control over supply</strong> → called a <strong>Price Maker</strong>.</p>
+    <p><em>Examples: Indian Railways, LIC (before 2000), State Electricity Boards</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔒 Features of Monopoly (6 Points)</div>
+    <table class="compare-table">
+      <tr><th>#</th><th>Feature</th><th>Details</th></tr>
+      <tr><td>1</td><td>Single Seller</td><td>Only one firm = the entire market</td></tr>
+      <tr><td>2</td><td>No Close Substitutes</td><td>Consumers must buy from this firm or not at all</td></tr>
+      <tr><td>3</td><td>Price Maker</td><td>Controls output → controls price</td></tr>
+      <tr><td>4</td><td>High Barriers to Entry</td><td>Patents, licenses, huge capital, raw material control</td></tr>
+      <tr><td>5</td><td>Downward Sloping Demand</td><td>Firm's demand = Market demand (must lower price to sell more)</td></tr>
+      <tr><td>6</td><td>Supernormal Profit</td><td>Can earn abnormal profits even in the long run</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-red">
+      <div class="card-title">📉 Demand Curve</div>
+      <p>Downward sloping. <strong>Demand = AR curve.</strong> MR curve lies <strong>below AR</strong> because to sell more, price must fall for ALL units — so MR &lt; Price.</p>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-title">💰 Profit Formula</div>
+      <div class="formula">Profit = (AR − AC) × Q</div>
+      <p>If AR &gt; AC → <strong>Supernormal Profit</strong> (shaded rectangle on graph between AC and AR at Q₁)</p>
+    </div>
+  </div>
+
+  <div class="card accent-red">
+    <div class="card-title">⚖️ Equilibrium under Monopoly</div>
+    <p><strong>Same conditions as always:</strong></p>
+    <div class="rule-box">
+      <div class="rule-row"><span class="rule-arrow">①</span><span>MC = MR</span></div>
+      <div class="rule-row"><span class="rule-arrow">②</span><span>MC cuts MR from below</span></div>
+    </div>
+    <p style="margin-top:10px"><strong>Step 1:</strong> Find Q₁ where MC = MR → equilibrium output<br>
+    <strong>Step 2:</strong> Move up to AR (demand) curve to find P₁ → equilibrium price<br>
+    <strong>Result:</strong> P₁ &gt; MC (monopolist charges more than marginal cost) → restricts output, raises price</p>
+    <div class="memory"><strong>Key difference from Perfect Competition:</strong> Price &gt; MC (inefficient). In Perfect Competition: P = MC (efficient).</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 8: MONOPOLISTIC COMPETITION ═══ -->
+<div id="mono-comp">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>Monopolistic Competition</h2>
+  </div>
+
+  <div class="card accent-green">
+    <p><strong>Many firms, but differentiated products.</strong> Each firm has <em>some</em> market power. Concept developed by <strong>Edward Chamberlin</strong>.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Features (7 Points)</div>
+    <table class="compare-table">
+      <tr><th>#</th><th>Feature</th><th>Details</th></tr>
+      <tr><td>1</td><td>Large Number of Sellers</td><td>Many competing firms</td></tr>
+      <tr><td>2</td><td>Product Differentiation</td><td>Different brand, quality, design, packaging — even for same basic product</td></tr>
+      <tr><td>3</td><td>Free Entry &amp; Exit</td><td>In the long run — firms can enter/leave</td></tr>
+      <tr><td>4</td><td>Selling Costs</td><td>Heavy advertising and branding</td></tr>
+      <tr><td>5</td><td>Downward Sloping Demand</td><td>Due to product differentiation — not horizontal</td></tr>
+      <tr><td>6</td><td>Limited Price Power</td><td>More than price-taker but less than monopolist</td></tr>
+      <tr><td>7</td><td>Imperfect Knowledge</td><td>Advertising creates information asymmetry</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card accent-green">
+      <div class="card-title">⚡ Short Run</div>
+      <p>Firm can earn <strong>supernormal profit, normal profit, or loss</strong>.</p>
+      <ul class="bullets">
+        <li>AR &gt; AC → Supernormal Profit</li>
+        <li>AR = AC → Normal Profit</li>
+        <li>AR &lt; AC → Loss</li>
+      </ul>
+      <p>Equilibrium: <strong>MC = MR</strong>, MC cuts MR from below.</p>
+    </div>
+    <div class="card accent-teal">
+      <div class="card-title">🔮 Long Run</div>
+      <p>Supernormal profits attract new firms → demand curve of each firm shifts <strong>left</strong> (demand decreases) until:</p>
+      <div class="formula">MR = MC and AR = AC</div>
+      <p>Only <strong>normal profit</strong> remains. Output is <strong>below optimum</strong> → excess capacity.</p>
+    </div>
+  </div>
+
+  <div class="memory"><strong>Key distinction from monopoly:</strong> Long-run: only normal profit (firms can enter freely). Short-run: can earn supernormal profit just like monopoly.</div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 9: OLIGOPOLY ═══ -->
+<div id="oligopoly">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2>Oligopoly</h2>
+  </div>
+
+  <div class="card accent-purple">
+    <p><strong>Oligo = few, Polo = sell → Few large sellers</strong> dominating the market. Products can be homogeneous (pure oligopoly) or differentiated. Firms are <strong>interdependent</strong> — each decision affects rivals.</p>
+    <em>Examples: Automobile industry, telecom, steel, airlines</em>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Features of Oligopoly</div>
+    <table class="compare-table">
+      <tr><th>#</th><th>Feature</th><th>Details</th></tr>
+      <tr><td>1</td><td>Few Sellers</td><td>Small number of large dominant firms</td></tr>
+      <tr><td>2</td><td>Interdependence</td><td>Every firm watches rivals before making decisions</td></tr>
+      <tr><td>3</td><td>Product Type</td><td>Homogeneous (pure oligopoly) or Differentiated (differentiated oligopoly)</td></tr>
+      <tr><td>4</td><td>High Barriers to Entry</td><td>Capital, technology, brand loyalty, legal protection</td></tr>
+      <tr><td>5</td><td>Price Rigidity</td><td>Prices tend to remain stable for long periods</td></tr>
+      <tr><td>6</td><td>Non-Price Competition</td><td>Compete through ads, quality, free services — not price cuts</td></tr>
+    </table>
+  </div>
+
+  <div class="card accent-purple">
+    <div class="card-title">🔀 Kinked Demand Curve Model — Price Rigidity Explained</div>
+    <p>Each firm believes:</p>
+    <div class="rule-box">
+      <div class="rule-row"><span class="rule-arrow">📈</span><span>If firm <strong>raises price</strong> → rivals DON'T follow → customers leave → demand becomes <strong>elastic</strong> (lose lots)</span></div>
+      <div class="rule-row"><span class="rule-arrow">📉</span><span>If firm <strong>cuts price</strong> → rivals DO follow → everyone's price drops → demand becomes <strong>inelastic</strong> (gain little)</span></div>
+    </div>
+    <p style="margin-top:12px">→ Demand curve has a <strong>kink</strong> at current price P1.</p>
+    <p>→ MR has a <strong>discontinuity (gap/jump)</strong> at equilibrium quantity Q1.</p>
+    <p>→ Even if costs (MC) change, equilibrium price stays at P1 → <strong>Price Rigidity!</strong></p>
+    <div class="memory"><strong>Memory:</strong> "Kink = Price Frozen." Oligopoly firms are scared to move price in either direction.</div>
+  </div>
+
+  <div class="card accent-gold">
+    <div class="card-title">🤝 Collusive Oligopoly</div>
+    <p>Firms <strong>agree (formally or informally)</strong> to fix price or output — reduce competition among themselves. Industry behaves like a <strong>monopoly</strong>. Maximizes <em>joint profit</em>.</p>
+    <p><strong>Example: OPEC</strong> (Organization of Petroleum Exporting Countries)</p>
+    <div class="memory"><strong>Equilibrium:</strong> MR = MC (same as monopoly logic)</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SECTION 10: BIG COMPARISON TABLE ═══ -->
+<div id="comparison">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2>The Big Comparison Table</h2>
+  </div>
+
+  <div class="card">
+    <div style="overflow-x:auto">
+    <table class="compare-table">
+      <tr>
+        <th>Basis</th>
+        <th>Perfect Competition</th>
+        <th>Monopoly</th>
+        <th>Monopolistic</th>
+        <th>Oligopoly</th>
+      </tr>
+      <tr><td>Number of Firms</td><td>Very many</td><td>One</td><td>Many</td><td>Few</td></tr>
+      <tr><td>Nature of Product</td><td>Homogeneous</td><td>No close substitutes</td><td>Differentiated</td><td>Homogeneous / Differentiated</td></tr>
+      <tr><td>Price Control</td><td>None (Price Taker)</td><td>Full control (Price Maker)</td><td>Limited control</td><td>Considerable / Strategic</td></tr>
+      <tr><td>Demand Curve</td><td>Perfectly elastic (horizontal)</td><td>Downward sloping</td><td>Downward sloping</td><td>Kinked / Indeterminate</td></tr>
+      <tr><td>MR &amp; AR</td><td>MR = AR = P</td><td>MR &lt; AR</td><td>MR &lt; AR</td><td>MR depends on rivals</td></tr>
+      <tr><td>Entry &amp; Exit</td><td>Free</td><td>Blocked</td><td>Free (long run)</td><td>Restricted</td></tr>
+      <tr><td>Long-run Profit</td><td>Normal only</td><td>Supernormal possible</td><td>Normal only</td><td>Supernormal possible</td></tr>
+      <tr><td>Selling Cost</td><td>None</td><td>Usually none</td><td>High (advertising)</td><td>High (non-price competition)</td></tr>
+      <tr><td>Interdependence</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Price Rigidity</td><td>No</td><td>No</td><td>No</td><td>Yes (kinked model)</td></tr>
+      <tr><td>Equilibrium</td><td>P = MC</td><td>MR = MC</td><td>MR = MC</td><td>MR = MC (strategic)</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <!-- Final recap -->
+  <div class="recap">
+    <h3>🎓 Final Exam Checklist — Don't Forget!</h3>
+    <ul>
+      <li>Social Cost = Private Cost + <strong>External Cost</strong></li>
+      <li>Sunk cost → <strong>ignore in future decisions</strong></li>
+      <li>AR <strong>always</strong> = Price for any market structure</li>
+      <li>Equilibrium always: <strong>MC = MR + MC cuts MR from below</strong></li>
+      <li>AFC → always falling (rectangular hyperbola), never zero</li>
+      <li>AVC, AC, MC → all <strong>U-shaped</strong></li>
+      <li>MC cuts AVC &amp; AC at their <strong>minimum points</strong></li>
+      <li>Monopoly → Price &gt; MC, can earn supernormal even in long run</li>
+      <li>Monopolistic → Long-run: normal profit only, excess capacity</li>
+      <li>Oligopoly → Kinked demand → <strong>price rigidity</strong></li>
+      <li>OPEC = example of <strong>collusive oligopoly</strong></li>
+      <li>Companies Act <strong>2013</strong> governs Pvt Ltd &amp; Public Ltd in India</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Economics for Engineers · Module 2 · 24SJICHUT346 · St. Joseph's College of Engineering &amp; Technology, Palai · Justin Jose
+</footer>
+
+</body>
+</html>
